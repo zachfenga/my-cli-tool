@@ -1,0 +1,87 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --side: #162032;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --line: #334155;
+  --accent: #38bdf8;
+  --ok: #34d399;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header h1 { font-size: 16px; margin: 0; }
+main {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  height: calc(100vh - 55px);
+}
+aside {
+  background: var(--side);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+#question-list { list-style: none; margin: 0; padding: 8px; }
+#question-list li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+#question-list li.active { background: var(--panel); border-left: 3px solid var(--accent); }
+.q-title { font-size: 14px; }
+.q-meta { display: flex; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--muted); align-items: center; }
+.badge { padding: 1px 8px; border-radius: 10px; font-size: 11px; }
+.badge.入门 { background: #164e63; color: #67e8f9; }
+.badge.中等 { background: #7c2d12; color: #fdba74; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: inline-block; margin-right: 6px; }
+.status-dot.done { background: var(--ok); }
+section#panel { padding: 20px; overflow-y: auto; }
+#problem h2 { margin-top: 0; }
+.desc { line-height: 1.7; }
+.block {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.example { font-family: monospace; }
+hr { border: none; border-top: 1px solid var(--line); margin: 8px 0; }
+.editor-bar { display: flex; gap: 10px; margin: 14px 0 8px; }
+button {
+  background: var(--accent);
+  color: #0f172a;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button.secondary { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+.CodeMirror { height: 340px; border-radius: 10px; font-size: 14px; }
+#feedback { margin-top: 12px; padding: 10px 14px; border-radius: 8px; line-height: 1.6; }
+#feedback.ok { background: #064e3b; color: #a7f3d0; }
+#feedback.warn { background: #422006; color: #fde68a; }
+#ref-panel { margin-top: 16px; }
+#ref-panel pre {
+  background: #0b1220;
+  padding: 12px;
+  border-radius: 8px;
+  overflow: auto;
+  font-family: monospace;
+}
+.muted { color: var(--muted); font-size: 12px; }
